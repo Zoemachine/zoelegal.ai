@@ -1689,7 +1689,7 @@ test('navigation: hidden during the introduction, slides in on intro-done, every
   await expect(bar).toBeVisible();
   await page.screenshot({ path: path.join(SHOTS, `${info.project.name}-nav-top.png`) });
   const narrow = !isWide(info);
-  const links = [['Secure architecture', '#dataflow'], ['Advantages', '#why'], ['Leadership', '#founder']];
+  const links = [['Secure architecture', '#honeypot'], ['Advantages', '#why'], ['Leadership', '#founder']];
   if (narrow) {
     await page.locator('.nav-toggle').click();
     await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true');
@@ -1997,7 +1997,7 @@ test('the booking page\'s Product abilities list arrives at the right ability', 
   // The page's other links point at the home page's sections.
   await page.goto('/book-demo.html');
   expect(await page.locator('.nav-links > a').evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href')]))).toEqual([
-    ['Secure architecture', 'index.html#dataflow'], ['Advantages', 'index.html#why'], ['Leadership', 'index.html#founder'], ['Book a demo', 'book-demo.html']]);
+    ['Secure architecture', 'index.html#honeypot'], ['Advantages', 'index.html#why'], ['Leadership', 'index.html#founder'], ['Book a demo', 'book-demo.html']]);
   expect(errors).toEqual([]);
 });
 
