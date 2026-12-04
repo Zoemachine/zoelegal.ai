@@ -87,7 +87,7 @@ const AMOUNT_RE = /\$\d[\d,]*/g;
 const SITE_FILES = ['index.html', 'styles.css', 'hero.js', 'agreement.js', 'compare.js', 'drawer.css', 'nav.css', 'pages.css', 'book-demo.html', 'nda.html',
   'tools/playwright.config.js', 'tools/make-site-images.js', 'tools/make-agreement.js', 'tools/record-gif.js'];
 // Below the hero, in order: the comparison first.
-const SECTIONS = ['triage', 'dataflow', 'evidence', 'why', 'how', 'founder', 'partner', 'advisory', 'contact', 'site-footer'];
+const SECTIONS = ['triage', 'alongside', 'honeypot', 'dataflow', 'why', 'how', 'evidence', 'founder', 'partner', 'advisory', 'contact', 'site-footer'];
 
 // All-caps words allowed on screen: AI and PII, plus names, mask tokens and emphasis that are not acronyms.
 const CAPS_OK = new Set(['AI', 'PII', 'ZOE', 'LLC', 'LP', 'EIN', 'ORG', 'PERSON', 'ADDRESS', 'ON', 'OFF', 'NO',
