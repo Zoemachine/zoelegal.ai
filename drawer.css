@@ -696,7 +696,7 @@
   .wordmark .wordmark-o { animation: none; }
 }
 
-/* "An addition, not a replacement" (2026-12-04): words beside a still of the film.
+/* "An addition, not a replacement" and "The honeypot effect" (2026-12-04): words beside a still of the film.
    The stills are the film's own frames (dark, drawn), shown whole, so they sit on the page like the comparison. */
 .alongside {
   display: grid;
@@ -713,6 +713,14 @@
   box-shadow: inset 0 0 0 1px var(--panel-line);
 }
 .film-still img { display: block; width: 100%; height: auto; }
+.limit-h {
+  margin: 56px 0 0;
+  font-size: clamp(21px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.limit-grid .film-still { margin: -6px -8px 18px; }
 @media (max-width: 899px) {
   .alongside { grid-template-columns: minmax(0, 1fr); }
+  .limit-grid .film-still { margin: -4px -6px 16px; }
 }
