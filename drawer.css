@@ -695,3 +695,24 @@
 @media (prefers-reduced-motion: reduce) {
   .wordmark .wordmark-o { animation: none; }
 }
+
+/* "An addition, not a replacement" (2026-12-04): words beside a still of the film.
+   The stills are the film's own frames (dark, drawn), shown whole, so they sit on the page like the comparison. */
+.alongside {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px 44px;
+  align-items: center;
+}
+.alongside .lede:last-child { margin-bottom: 0; }
+.film-still {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #05080e;
+  box-shadow: inset 0 0 0 1px var(--panel-line);
+}
+.film-still img { display: block; width: 100%; height: auto; }
+@media (max-width: 899px) {
+  .alongside { grid-template-columns: minmax(0, 1fr); }
+}
