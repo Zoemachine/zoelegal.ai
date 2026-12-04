@@ -194,7 +194,7 @@
   function drawZoe(L) {
     const [W, H] = L.view;
     const c = mid(L.core);
-    let out = `<svg class="flow-svg${W < H ? ' is-tall' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="zoeTitle"><title id="zoeTitle">With ZOE AI, everything runs inside your laptop and the document never moves. The one thing that can cross to cloud AI, or to a high-end model on the firm's own server, is scrubbed text, and only when you choose to use cloud AI.</title>`;
+    let out = `<svg class="flow-svg${W < H ? ' is-tall' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="zoeTitle"><title id="zoeTitle">With ZOE AI, everything runs inside your laptop and the document never moves. The one thing that can cross to cloud AI, or to a high-end model on the firm's own server, is masked text, and only when you choose to use cloud AI.</title>`;
     const bd = L.badge;
     out += `<rect class="fl-pill is-zoe" x="${bd[0]}" y="${bd[1]}" width="${bd[2]}" height="${bd[3]}" rx="${bd[3] / 2}"/><text class="fl-badge is-zoe" x="${bd[0] + bd[2] / 2}" y="${bd[1] + bd[3] / 2 + 4}">Everything below runs on this machine</text>`;
     const lp = L.laptop;
@@ -219,12 +219,12 @@
     out += `<path class="fl-cloud" transform="translate(${kx - 66} ${ky - 50})" d="M32 62 a26 26 0 0 1 4 -51 a34 34 0 0 1 63 8 a22 22 0 0 1 -3 43 z"/>`;
     const bx = Math.min(kx, W - 106);
     L.blurb.forEach((t, i) => { out += `<text class="fl-ns" x="${bx}" y="${ky + 34 + i * 17}">${esc(t)}</text>`; });
-    out += `<g class="mv-packet"><rect x="-62" y="-13" width="124" height="26" rx="13"/><text y="5">scrubbed text</text></g>`;
+    out += `<g class="mv-packet"><rect x="-62" y="-13" width="124" height="26" rx="13"/><text y="5">masked text</text></g>`;
     const [cx, cy] = L.caption;
     // On a phone the first caption takes two lines, so it keeps its size.
     const cap1 = W < H
-      ? `<text class="fl-cap is-zoe" x="${cx}" y="${cy - 6}">In Lockdown nothing leaves this box.</text><text class="fl-cap is-zoe" x="${cx}" y="${cy + 17}">In Hybrid only scrubbed text does.</text>`
-      : `<text class="fl-cap is-zoe" x="${cx}" y="${cy}">In Lockdown nothing leaves this box. In Hybrid only scrubbed text does.</text>`;
+      ? `<text class="fl-cap is-zoe" x="${cx}" y="${cy - 6}">In Lockdown nothing leaves this box.</text><text class="fl-cap is-zoe" x="${cx}" y="${cy + 17}">In Hybrid only masked text does.</text>`
+      : `<text class="fl-cap is-zoe" x="${cx}" y="${cy}">In Lockdown nothing leaves this box. In Hybrid only masked text does.</text>`;
     out += `<g class="fl-captions">${cap1}` +
       `<text class="fl-cap2" x="${cx}" y="${cy + (W < H ? 42 : 26)}">And only when you choose to use cloud AI.</text></g></svg>`;
     return out;
@@ -326,7 +326,7 @@
         { offset: t0 + 0.13, opacity: 0 }, { offset: 1, opacity: 0 },
       ]);
     });
-    // The one thing that crosses the dotted line: a little scrubbed text.
+    // The one thing that crosses the dotted line: a little masked text.
     const [x1, y1, x2, y2] = L.line;
     const from = { x: x1, y: y1 };
     const to = { x: x2 + (x2 - x1) * 0.25, y: y2 + (y2 - y1) * 0.25 };
