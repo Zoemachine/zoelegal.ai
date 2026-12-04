@@ -1818,7 +1818,7 @@ async function expectAbility(page, a, { hash = true } = {}) {
 test('after the introduction: the headline, the subhead, the four abilities beside a smaller laptop, and nothing else', async ({ page }, info) => {
   const errors = watchErrors(page);
   await postPage(page);
-  await expect(page.locator('.post-h')).toHaveText(/^Zero Online Exposure$/i);
+  await expect(page.locator('.post-h')).toHaveText(/^Zero Outside Exposure$/i);
   await expect(page.locator('.post-sub')).toHaveText('Take back control of your data. Automate document drafting and diligence, without exposing client data or law firm IP. Runs on the laptop you already have; no new hardware.');
   // Gone from the hero: the booking button (the navigation's button is the call), Replay, and the row of tabs.
   expect(await page.locator('.post-book, .post-replay, .post-tab, .post-tabs').count()).toBe(0);

@@ -231,7 +231,7 @@ body {
   pointer-events: none;
 }
 
-/* "Zero Online Exposure": capitals with tracking and wide, even gaps; each word's initial in the blue
+/* "Zero Outside Exposure": capitals with tracking and wide, even gaps; each word's initial in the blue
    accent and bold, so Z, O, E read across. The text itself stays plain words for screen readers. */
 .zoe-words {
   text-transform: uppercase;

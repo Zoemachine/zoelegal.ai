@@ -209,7 +209,10 @@ function track(event, data) {
   // nor does a visit that arrives at a section below the hero (a link from the other pages).
   const LAND_GAP = 24;           // the comparison's heading lands this far below the top of the viewport
   const root = document.documentElement;
-  const deepLink = /^#(?!$)/.test(location.hash) && !/^#(privacy|terms)$/.test(location.hash);
+  const deepLink = /^#(?!$)/.test(location.hash) && !/^#(privacy|terms|illustration)$/.test(location.hash);
+  // 2026-12-04: the site opens straight on its own page; the illustration plays only when asked for
+  // ("Watch illustration" beside "Book a demo", or a link to #illustration).
+  const ILLUSTRATION_HASH = '#illustration';
   let heroLocked = false;
   // When the hero never locks (reduced motion, a link to a section below), the site's navigation
   // shows from the start: <html> gets `intro-done` and keeps it.
@@ -533,8 +536,8 @@ function track(event, data) {
   function setAct(n) {
     act = n;
     setStep(n);
-    // The skip button fades in once the lid is open and the workspace is up (Act III) and stays.
-    skipBtn.classList.toggle('is-in', n >= 3 && n < 6 && !introDone);
+    // The close control shows for the whole illustration (2026-12-04; it used to fade in at Act III).
+    skipBtn.classList.toggle('is-in', n >= 1 && n < 6 && !introDone);
     stage.dataset.act = String(n);
     dots.forEach((d, i) => {
       d.classList.toggle('is-on', i === n - 1);
@@ -2311,6 +2314,9 @@ function track(event, data) {
     setAct(6);
     unlockHero();
     root.classList.add('intro-done');
+    if (location.hash === ILLUSTRATION_HASH) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (_) { /* file: or sandboxed */ }
+    }
     watchCompare();
     const hadFocus = document.activeElement === skipBtn;
     showPost();
@@ -2555,6 +2561,7 @@ function track(event, data) {
     return m ? m[1] : null;
   };
   window.addEventListener('hashchange', () => {
+    if (location.hash === ILLUSTRATION_HASH) { if (introDone) watchIllustration(); return; }
     const id = wfHash();
     if (id) {
       showAbility(id);
@@ -2575,11 +2582,16 @@ function track(event, data) {
     storyStartedAt = performance.now();
     storyEndedAt = 0;
     resetStage();
-    const wf = !storyStartedOnce && wfHash();
+    const firstRun = !storyStartedOnce;
+    const wf = firstRun && wfHash();
     storyStartedOnce = true;
     if (wf) {
       abilityNow = wf;
       exitIntro('link');
+      return;
+    }
+    if (firstRun && location.hash !== ILLUSTRATION_HASH) {
+      exitIntro('landing');
       return;
     }
     story().catch((e) => { if (!(e instanceof Cancelled)) console.error(e); });
@@ -2667,6 +2679,26 @@ function track(event, data) {
   skipBtn.addEventListener('click', (e) => {
     e.preventDefault();
     exitIntro('skip');
+  });
+
+  // "Watch illustration" (the bar, beside "Book a demo"; on a phone, the menu): the story plays again from
+  // the top of the page, as a first visit used to see it. "Close illustration" or Escape returns to the site.
+  function watchIllustration() {
+    track('watch_illustration');
+    window.scrollTo(0, 0);
+    try { if (location.hash !== ILLUSTRATION_HASH) history.replaceState(null, '', ILLUSTRATION_HASH); } catch (_) { /* file: or sandboxed */ }
+    lockHero();
+    start();
+    stage.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#illustration"]');
+    if (!a) return;
+    e.preventDefault();
+    if (introDone) watchIllustration();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !introDone && storyStartedOnce) exitIntro('close');
   });
 
   start();

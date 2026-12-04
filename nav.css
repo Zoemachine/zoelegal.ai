@@ -116,6 +116,31 @@ html[data-ability-current] .nav-abilities { color: #fff; }
 .site-nav:not(.has-toggle) .nav-ability-list,
 .site-nav:not(.has-toggle) .nav-ability-list[hidden] { position: static; display: flex; gap: 2px; min-width: 0; padding: 0; transform: none; background: none; box-shadow: none; }
 
+/* "Watch illustration" and "Book a demo" stand together at the right of the bar (2026-12-04). */
+.nav-cta { justify-self: end; display: flex; align-items: center; gap: 10px; }
+
+/* "Watch illustration": the same pill as "Book a demo", outlined so it reads as the secondary choice. */
+.nav-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(230, 235, 242, 0.38);
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(230, 235, 242, 0.9);
+  background: transparent;
+  text-decoration: none;
+}
+
+.nav-watch:hover { color: #fff; border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.06); }
+.nav-play { width: 9px; height: 11px; }
+
+/* Its place in the phone menu; on wide screens the bar shows the button instead. */
+.nav-links > a.nav-watch-menu { display: none; }
+
 .nav-book {
   justify-self: end;
   padding: 9px 18px;
@@ -176,6 +201,9 @@ html.intro-done .wf-card[id] { scroll-margin-top: var(--nav-h); }
   .site-nav-bar { grid-template-columns: auto 1fr auto auto; gap: 8px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
   .nav-brand { grid-column: 1; width: 72px; }
   .nav-book { grid-column: 3; padding: 9px 16px; font-size: 14px; }
+  .nav-cta { grid-column: 3; }
+  .nav-cta .nav-watch { display: none; }
+  .site-nav.has-toggle .nav-links > a.nav-watch-menu { display: block; }
   .nav-toggle.nav-toggle { grid-column: 4; display: block; }
   .nav-toggle[hidden] { display: none; }
 
