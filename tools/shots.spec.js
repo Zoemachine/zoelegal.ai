@@ -1819,7 +1819,7 @@ test('after the introduction: the headline, the subhead, the four abilities besi
   const errors = watchErrors(page);
   await postPage(page);
   await expect(page.locator('.post-h')).toHaveText(/^Zero Outside Exposure$/i);
-  await expect(page.locator('.post-sub')).toHaveText('Take back control of your data. Automate document drafting and diligence, without exposing client data or law firm IP. Runs on the laptop you already have; no new hardware.');
+  await expect(page.locator('.post-sub')).toHaveText('Runs alongside your firm’s document system and AI platform. Automate document drafting and diligence, without exposing client data or law firm IP, on the laptop you already have.');
   // Gone from the hero: the booking button (the navigation's button is the call), Replay, and the row of tabs.
   expect(await page.locator('.post-book, .post-replay, .post-tab, .post-tabs').count()).toBe(0);
   expect(await page.locator('.nav-book').textContent()).toBe('Book a demo');
